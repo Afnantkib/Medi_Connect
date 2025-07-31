@@ -25,7 +25,7 @@ const patientRegistrationSchema = z.object({
 type PatientRegistrationForm = z.infer<typeof patientRegistrationSchema>;
 
 export default function PatientRegistration() {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, isLoading } = useAuth();
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const queryClient = useQueryClient();
@@ -66,6 +66,22 @@ export default function PatientRegistration() {
     mutation.mutate(data);
   };
 
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <Card className="w-full max-w-md">
+          <CardContent className="pt-6">
+            <div className="text-center">
+              <Heart className="mx-auto h-12 w-12 text-medical-blue mb-4" />
+              <h2 className="text-2xl font-bold">Loading...</h2>
+              <p className="text-neutral-600 mt-2">Please wait while we check your authentication</p>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
@@ -74,6 +90,7 @@ export default function PatientRegistration() {
             <div className="text-center">
               <Heart className="mx-auto h-12 w-12 text-medical-blue mb-4" />
               <h2 className="text-2xl font-bold">Please log in first</h2>
+              <p className="text-neutral-600 mt-2">You need to be logged in to complete your patient registration</p>
               <Button 
                 onClick={() => window.location.href = "/api/login"}
                 className="mt-4 bg-medical-blue hover:bg-medical-deep"

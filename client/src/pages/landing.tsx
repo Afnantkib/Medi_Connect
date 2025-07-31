@@ -19,12 +19,14 @@ export default function Landing() {
 
   const handlePatientRegister = () => {
     setPatientModalOpen(false);
-    setLocation("/patient/register");
+    // Redirect to login with a return path to patient registration
+    window.location.href = "/api/login?returnTo=/patient/register";
   };
 
   const handleDoctorRegister = () => {
     setDoctorModalOpen(false);
-    setLocation("/doctor/register");
+    // Redirect to login with a return path to doctor registration
+    window.location.href = "/api/login?returnTo=/doctor/register";
   };
 
   return (
