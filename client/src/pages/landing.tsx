@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -141,10 +141,12 @@ export default function Landing() {
             <div className="w-16 h-16 bg-medical-light rounded-full flex items-center justify-center mx-auto mb-4">
               <User className="text-medical-blue text-2xl" />
             </div>
-            <DialogTitle className="text-center">
-              <h2 className="text-2xl font-bold text-neutral-800">Patient Login</h2>
-              <p className="text-neutral-600 mt-2">Access your health dashboard</p>
+            <DialogTitle className="text-center text-2xl font-bold text-neutral-800">
+              Patient Login
             </DialogTitle>
+            <DialogDescription className="text-center text-neutral-600">
+              Access your health dashboard
+            </DialogDescription>
           </DialogHeader>
           
           <div className="space-y-4">
@@ -193,10 +195,12 @@ export default function Landing() {
             <div className="w-16 h-16 bg-medical-light rounded-full flex items-center justify-center mx-auto mb-4">
               <UserRound className="text-medical-blue text-2xl" />
             </div>
-            <DialogTitle className="text-center">
-              <h2 className="text-2xl font-bold text-neutral-800">Doctor Login</h2>
-              <p className="text-neutral-600 mt-2">Manage your practice</p>
+            <DialogTitle className="text-center text-2xl font-bold text-neutral-800">
+              Doctor Login
             </DialogTitle>
+            <DialogDescription className="text-center text-neutral-600">
+              Manage your practice
+            </DialogDescription>
           </DialogHeader>
           
           <div className="space-y-4">
