@@ -180,7 +180,7 @@ export default function Landing() {
             </Button>
             <div className="text-center">
               <span className="text-sm text-neutral-600">Don't have an account? </span>
-              <Button variant="link" onClick={handlePatientRegister} className="text-sm p-0 h-auto">
+              <Button variant="link" onClick={handleLogin} className="text-sm p-0 h-auto">
                 Sign up
               </Button>
             </div>
@@ -232,7 +232,7 @@ export default function Landing() {
             </Button>
             <div className="text-center">
               <span className="text-sm text-neutral-600">New to MediConnect? </span>
-              <Button variant="link" onClick={handleDoctorRegister} className="text-sm p-0 h-auto">
+              <Button variant="link" onClick={handleLogin} className="text-sm p-0 h-auto">
                 Join as Doctor
               </Button>
             </div>

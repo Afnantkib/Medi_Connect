@@ -14,36 +14,13 @@ import NotFound from "@/pages/not-found";
 function Router() {
   const { user, isAuthenticated, isLoading } = useAuth();
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-medical-blue"></div>
-      </div>
-    );
-  }
-
   return (
     <Switch>
-      {!isAuthenticated ? (
-        <>
-          <Route path="/" component={Landing} />
-          <Route path="/patient/register" component={PatientRegistration} />
-          <Route path="/doctor/register" component={DoctorRegistration} />
-        </>
-      ) : (
-        <>
-          {/* Redirect to appropriate dashboard based on user type */}
-          <Route path="/">
-            {user?.userType === 'doctor' ? <DoctorDashboard /> : 
-             user?.userType === 'patient' ? <PatientDashboard /> : 
-             <Landing />}
-          </Route>
-          <Route path="/patient/dashboard" component={PatientDashboard} />
-          <Route path="/doctor/dashboard" component={DoctorDashboard} />
-          <Route path="/patient/register" component={PatientRegistration} />
-          <Route path="/doctor/register" component={DoctorRegistration} />
-        </>
-      )}
+      <Route path="/" component={Landing} />
+      <Route path="/patient/register" component={PatientRegistration} />
+      <Route path="/doctor/register" component={DoctorRegistration} />
+      <Route path="/patient/dashboard" component={PatientDashboard} />
+      <Route path="/doctor/dashboard" component={DoctorDashboard} />
       <Route component={NotFound} />
     </Switch>
   );
