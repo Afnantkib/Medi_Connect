@@ -165,21 +165,21 @@ export class DatabaseStorage implements IStorage {
     limit?: number;
     offset?: number;
   }): Promise<DoctorWithUser[]> {
-    let query = db
-      .select()
-      .from(doctors)
-      .innerJoin(users, eq(doctors.userId, users.id))
-      .where(eq(doctors.isVerified, true));
+    let whereConditions = [eq(doctors.isVerified, true)];
 
     if (filters.specialty) {
-      query = query.where(eq(doctors.specialty, filters.specialty));
+      whereConditions.push(eq(doctors.specialty, filters.specialty));
     }
 
     if (filters.location) {
-      query = query.where(ilike(doctors.clinicAddress, `%${filters.location}%`));
+      whereConditions.push(ilike(doctors.clinicAddress, `%${filters.location}%`));
     }
 
-    const results = await query
+    const results = await db
+      .select()
+      .from(doctors)
+      .innerJoin(users, eq(doctors.userId, users.id))
+      .where(and(...whereConditions))
       .orderBy(desc(doctors.rating))
       .limit(filters.limit || 20)
       .offset(filters.offset || 0);
@@ -279,8 +279,8 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Availability operations
-  async createAvailability(availability: InsertAvailability): Promise<Availability> {
-    const [newAvailability] = await db.insert(availability).values(availability).returning();
+  async createAvailability(availabilityData: InsertAvailability): Promise<Availability> {
+    const [newAvailability] = await db.insert(availability).values(availabilityData).returning();
     return newAvailability;
   }
 
@@ -293,12 +293,12 @@ export class DatabaseStorage implements IStorage {
   }
 
   async updateAvailability(id: string, updates: Partial<InsertAvailability>): Promise<Availability> {
-    const [availability] = await db
+    const [updatedAvailability] = await db
       .update(availability)
       .set(updates)
       .where(eq(availability.id, id))
       .returning();
-    return availability;
+    return updatedAvailability;
   }
 
   // Review operations

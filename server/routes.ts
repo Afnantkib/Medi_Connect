@@ -35,7 +35,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Update user type
       await storage.upsertUser({
-        id: userId,
         email: req.user.claims.email,
         firstName: req.user.claims.first_name,
         lastName: req.user.claims.last_name,
@@ -59,7 +58,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Update user type
       await storage.upsertUser({
-        id: userId,
         email: req.user.claims.email,
         firstName: req.user.claims.first_name,
         lastName: req.user.claims.last_name,
