@@ -7,8 +7,8 @@ backend/mvnw.cmd
 backend/*.log
 backend/.DS_Store
 
-# Frontend (Node.js + Vite)
-frontend/node_modules/
+# Frontend (Node.js + Vite) - OFFLINE VERSION: Include node_modules
+# frontend/node_modules/  # Commented out to include dependencies for offline use
 frontend/dist/
 frontend/.vite/
 frontend/.env.local

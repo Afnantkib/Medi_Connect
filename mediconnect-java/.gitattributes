@@ -1,0 +1,22 @@
+# Git LFS for large dependencies (optional)
+# Uncomment if you want to use Git LFS for node_modules
+# frontend/node_modules/** filter=lfs diff=lfs merge=lfs -text
+
+# Ensure proper line endings
+*.js text eol=lf
+*.jsx text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.java text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.jar binary
